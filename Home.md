@@ -1,6 +1,6 @@
 # 알고리즘
 - 인풋값을 보고 시간측정을 예측하자
-- 
+
 
 ### Brute-Force(완전 탐색)
 - 모든 경우의 수 다 해보기.( 2^30이하로 )
@@ -14,13 +14,15 @@
 완전탐색
 ```c++
 int func(idx, sum){
-   if (idx == n){
-      if (T == sum) return 1;
-      }
-   int x = func(idx+1, sum);
-   int y = func(idx+1, sum+A[idx]);
+
+   if (idx == n){ //탐색을 완료 했을 때
+      if (T == sum) return 1; //sum과 목표값이 같으면 횟수 1을 반환
+   }
+
+   int x = func(idx+1, sum); //선택 안하고 넘어가기
+   int y = func(idx+1, sum+A[idx]); //선택 하고 넘어가기
    
-   return x+y;
+   return x+y; //선택안하고 넘어간거와 선택하고 넘어간 가지수를 모두 더함.
 }
 ```
 
