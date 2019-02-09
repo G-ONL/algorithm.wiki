@@ -149,5 +149,28 @@ void func(){
    }
 }
 ```
-##### BOJ
-##### BOJ
+### 다이나믹 프로그래밍
+ *  반복문 / 재귀
+테이블을 이용하여 계산했던 값은 가져다가 쓰기.
+
+
+```C
+int func(int n){
+   if(n==1|| n==2)
+       return 1;
+
+   return func(n-2) + func(n-1);
+}
+```
+```c
+int func(int n){
+   if(n==1|| n==2)
+       return 1;
+    
+   if(cache[n] != -1)
+      return cache[n];
+   
+   return func(n-2) + func(n-1);
+
+}
+```
