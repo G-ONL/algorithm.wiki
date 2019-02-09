@@ -174,3 +174,59 @@ int func(int n){
 
 }
 ```
+
+##### BOJ 2294
+
+완전탐색
+```
+int func(int money) {
+if(money ==0) {
+return 0;
+}
+int ret =INF;
+FOR (INT I=0; I<N; i++){
+  const int coin = coins[i];
+
+   //F(N) => N원을 만드는데 사용한 최소 동전 수
+   //F(N-coin) => N-coin원을 만드는데 사용하는 최소 동전 수
+   //F(N) = F(N- coin) + 1(동전 수) 
+   //여기서 코인이 여러가지이기 때문에
+   //F(N) = min(F(N-COIN) +1) COIN은 가능한 모든 coin 경우
+
+   // 비슷한 예
+   //F(N) => 1 ~ N 까지의 합.
+   //F(N-1) => 1 ~ N-1 까지의 합
+   //F(N) = F(N-1) + N (N을 더해야함)
+  if(money >= coin) {
+       ret = min(ret, func(money- coin)+1);
+   }
+}
+return ret;
+```
+
+다이나믹
+```
+int func(int money) {
+if(money ==0) {
+return 0;
+}
+int ret =INF;
+FOR (INT I=0; I<N; i++){
+  const int coin = coins[i];
+
+   if(cache[money] != -1){
+        return cache[money];
+    }
+   //F(N) => N원을 만드는데 사용한 최소 동전 수
+   cache[money] = INF;
+  for(int i=0; i< n; ++i){
+       const int cooin = coins[i];
+       if(money >= coin) {
+         cache[money] = min(cache[money], func(money- coin)+1);
+       }
+    }
+}
+
+return cache[money];
+```
+
