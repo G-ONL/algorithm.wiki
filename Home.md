@@ -130,7 +130,7 @@ int func(idx, sum){
 
 
 ##### SWITCH SYNC
-```
+```C
 const SWITCH = 10;
 T[SWITCH]
 void func(){
