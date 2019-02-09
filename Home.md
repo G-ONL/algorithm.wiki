@@ -178,7 +178,7 @@ int func(int n){
 ##### BOJ 2294
 
 완전탐색
-```
+```c
 int func(int money) {
 if(money ==0) {
 return 0;
@@ -205,7 +205,7 @@ return ret;
 ```
 
 다이나믹
-```
+```c
 int func(int money) {
 if(money ==0) {
 return 0;
