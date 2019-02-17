@@ -283,3 +283,7 @@ F(idx, count) = max)
 ### LCS
 
 max ( F(x+1, y), F(x, y+1), if A[x] == B[y] : F(x+1, y+1) +1 )
+
+### LIS
+
+Lower Bound, Upper Bound
